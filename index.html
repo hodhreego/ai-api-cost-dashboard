@@ -4,6 +4,107 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>AI API Cost Dashboard · Custos, Créditos e Comparativo</title>
+<meta name="description" content="Dashboard interativo dos custos de APIs de IA: preços por 1 milhão de tokens de 12 modelos (OpenAI, Anthropic, DeepSeek e Google), 8 plataformas de créditos pré-pagos, calculadora de custo mensal, comparador com Batch API, cache e horário de pico." />
+<meta name="author" content="Rodrigo Gonçalves Pereira" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#04060d" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="canonical" href="https://hodhreego.github.io/ai-api-cost-dashboard/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="AI API Cost Dashboard" />
+<meta property="og:title" content="AI API Cost Dashboard — custos de APIs de IA por 1 milhão de tokens" />
+<meta property="og:description" content="Compare preços de input e output de 12 modelos, simule o custo mensal e entenda cache, Batch API, horário de pico e créditos pré-pagos." />
+<meta property="og:url" content="https://hodhreego.github.io/ai-api-cost-dashboard/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="AI API Cost Dashboard — custos de APIs de IA" />
+<meta name="twitter:description" content="Preços por 1M de tokens, calculadora mensal, comparador e guia de créditos pré-pagos." />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "AI API Cost Dashboard",
+   "url": "https://hodhreego.github.io/ai-api-cost-dashboard/",
+   "description": "Dashboard interativo de custos de APIs de IA: preços por 1 milhão de tokens, créditos pré-pagos, calculadora mensal e comparador de modelos.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "inLanguage": "pt-BR",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Rodrigo Gonçalves Pereira"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Qual a diferença entre input e output?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Input são os tokens enviados no prompt (pergunta, contexto, documentos). Output são os tokens gerados na resposta. Cada um tem preço próprio por 1M de tokens, e o output costuma custar de 3 a 5 vezes mais."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Por que o output é mais caro que o input?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "O modelo gera a resposta token por token, de forma sequencial, enquanto o prompt é processado em paralelo. Esse custo de geração maior é repassado no preço do output."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O que é Batch API?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "É o processamento em lote, assíncrono: você envia várias requisições e recebe em até 24 horas pagando 50% menos. Está disponível em OpenAI, Anthropic e Google, na tabela deste painel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O que é cache de prompt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Quando o mesmo prefixo é reenviado (system prompt longo, documentos, histórico), o provedor reaproveita o processamento. No DeepSeek V4 Pro, o input em cache sai por $0,003 por 1M tokens contra $1,32 do preço de pico — redução de 99,77%."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "O que são créditos pré-pagos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "São plataformas que vendem saldo em USD ou pontos de computação (assinaturas) em vez de cobrar por token. A aba APIs por Créditos compara o que cada plano entrega de uso real por dólar pago."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Os preços mostrados são oficiais?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Não. São valores de referência ilustrativos para estudo, com base em 28/10/2026. Antes de decidir, confira a página oficial de preços do provedor — os links estão ao lado."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Como atualizo os dados deste painel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Edite dados.json no repositório ou aponte a página para sua própria API JSON com ?dados=https://... A estrutura dos campos está documentada no README do repositório."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -596,12 +697,68 @@ tbody tr.sel{background:var(--row-sel);box-shadow:inset 3px 0 0 var(--blue)}
   .calc-row .tr{display:none}
 }
 
+
+/* ===== barra de status dos dados / API ===== */
+.data-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 18px;padding:9px 14px;border-radius:12px;border:1px solid var(--stroke);background:var(--inset);font-size:12px;color:var(--muted)}
+.data-bar .db-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);flex:none}
+.data-bar.ok .db-dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.data-bar.err .db-dot{background:var(--danger);box-shadow:0 0 8px var(--danger)}
+.data-bar .db-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.db-btn,.db-link{font:inherit;font-size:11.5px;font-weight:600;color:var(--info);background:transparent;border:1px solid var(--stroke-2);border-radius:999px;padding:4px 11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.db-btn:hover,.db-link:hover{background:var(--row-hover)}
+.db-btn[disabled]{opacity:.55;cursor:wait}
+.foot a{color:var(--info);text-decoration:underline;text-underline-offset:2px}
+
+/* ===== secao informativa ===== */
+.info-sec{margin-top:36px}
+.info-sec > h2{font-family:var(--head);font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;margin-bottom:6px}
+.info-sec > p.lead{color:var(--muted);font-size:13.5px;max-width:92ch;margin-bottom:16px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.info-card{padding:18px 20px;min-width:0;overflow-wrap:anywhere}
+.info-card h3{font-family:var(--head);font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+.info-card h3 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:linear-gradient(140deg,rgba(56,189,248,.22),rgba(168,85,247,.18));border:1px solid var(--stroke-2);font-size:12px;color:var(--info);flex:none}
+.info-card p,.info-card li{font-size:13px;color:var(--muted);line-height:1.55}
+.info-card p + p{margin-top:8px}
+.info-card b,.info-card strong{color:var(--txt);font-weight:600}
+.info-card ul,.info-card ol{margin:8px 0 0 18px;display:flex;flex-direction:column;gap:5px}
+.info-card code,.faq code{font-family:var(--mono);font-size:.92em;background:var(--inset);border:1px solid var(--stroke);border-radius:5px;padding:1px 5px;color:var(--info)}
+.info-card a{color:var(--info)}
+.formula{font-family:var(--mono);font-size:12.2px;line-height:1.55;background:var(--inset);border:1px solid var(--stroke);border-radius:10px;padding:10px 12px;margin:10px 0;color:var(--info);max-width:100%;white-space:normal}
+.ex-tbl{width:100%;min-width:0;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+.ex-tbl th,.ex-tbl td{padding:5px 3px;border-bottom:1px solid var(--stroke);text-align:right}
+.ex-tbl th:not(:first-child),.ex-tbl td:not(:first-child){white-space:nowrap}
+.ex-tbl th:first-child,.ex-tbl td:first-child{text-align:left}
+.ex-tbl td{font-family:var(--mono);color:var(--txt)}
+.ex-tbl .ok{color:var(--green);font-weight:700}
+.info-two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}
+@media (max-width:900px){.info-two{grid-template-columns:1fr}}
+.faq{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.faq details{border:1px solid var(--stroke);border-radius:12px;background:var(--inset);padding:0 14px}
+.faq summary{cursor:pointer;padding:11px 0;font-weight:600;font-size:13.5px;color:var(--txt);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--info);font-family:var(--mono);font-size:16px;line-height:1;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 12px;font-size:12.8px;color:var(--muted);line-height:1.55}
+.faq details p b{color:var(--txt)}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin:0}
+.gloss > div{border-bottom:1px dashed var(--stroke);padding-bottom:8px}
+.gloss dt{font-size:12.5px;font-weight:700;color:var(--txt);font-family:var(--head)}
+.gloss dd{font-size:12.3px;color:var(--muted);line-height:1.5;margin-top:2px}
+@media (max-width:700px){.gloss{grid-template-columns:1fr}}
+.src-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;list-style:none;padding:0;margin:10px 0 0}
+.src-list li{margin:0}
+.src-list a{display:block;padding:8px 11px;border:1px solid var(--stroke);border-radius:10px;font-size:12px;font-weight:600;text-decoration:none;color:var(--info);background:var(--inset)}
+.src-list a:hover{border-color:var(--stroke-2)}
+.src-list a span{display:block;font-size:10.5px;font-weight:400;color:var(--dim);margin-top:1px}
+.noscript-tbl{width:100%;min-width:0;border-collapse:collapse;margin-top:8px;font-size:12px}
+.noscript-tbl th,.noscript-tbl td{border:1px solid var(--stroke);padding:5px 8px;text-align:left;color:var(--muted)}
+
 /* ============================================================
    IMPRESSÃO
    ============================================================ */
 @media print{
   body{background:#fff;color:#111}
-  body::before,.toolbar,.tb-right,.theme-group,.hero-badge,.switch{display:none}
+  body::before,.toolbar,.tb-right,.theme-group,.hero-badge,.switch,.data-bar,.db-btn{display:none}
   .card,.kpi,.foot{border:1px solid #ccc;box-shadow:none;background:#fff;break-inside:avoid}
   .hero h2{color:#111;-webkit-text-fill-color:#111}
 }
@@ -625,7 +782,7 @@ tbody tr.sel{background:var(--row-sel);box-shadow:inset 3px 0 0 var(--blue)}
       </div>
     </div>
     <div class="top-right">
-      <span class="pill blue"><span class="dot" style="background:var(--blue);box-shadow:0 0 10px var(--blue)"></span>12 modelos + 8 plataformas</span>
+      <span class="pill blue"><span class="dot" style="background:var(--blue);box-shadow:0 0 10px var(--blue)"></span><span id="pill-counts">12 modelos + 8 plataformas</span></span>
       <span class="pill purple">USD · por 1M tokens</span>
       <div class="theme-group" role="group" aria-label="Tema e contraste">
         <button class="theme-btn" id="btn-dark" aria-pressed="true" title="Tema escuro">🌙 Escuro</button>
@@ -651,6 +808,16 @@ tbody tr.sel{background:var(--row-sel);box-shadow:inset 3px 0 0 var(--blue)}
       <div class="row"><span>Amplitude output</span><b id="hero-out-spread">—</b></div>
       <div class="row"><span>Tokens por US$ 1</span><b id="hero-density">—</b></div>
     </div>
+  </section>
+
+  <!-- ================= STATUS DOS DADOS / API ================= -->
+  <section class="data-bar" id="data-bar" aria-live="polite">
+    <span class="db-dot"></span>
+    <span id="data-status">Carregando dados…</span>
+    <span class="db-actions">
+      <button type="button" class="db-btn" id="btn-atualizar" title="Buscar novamente os dados na API (dados.json)">⟳ Atualizar dados</button>
+      <a class="db-link" id="data-source-link" href="dados.json" target="_blank" rel="noopener" title="Abrir o JSON de dados">dados.json ↗</a>
+    </span>
   </section>
 
   <!-- ================= KPIs ================= -->
@@ -736,7 +903,7 @@ tbody tr.sel{background:var(--row-sel);box-shadow:inset 3px 0 0 var(--blue)}
         </div>
         <div>
           <h3>Plano inicial de cada plataforma: preço × crédito entregue</h3>
-          <div class="sub">Valores de referência consultados em 28/10/2026 · subjectos a mudança</div>
+          <div class="sub">Valores de referência consultados em <span class="js-data-creditos">28/10/2026</span> · sujeitos a mudança</div>
         </div>
         <div class="right">
           <div class="legend">
@@ -1042,10 +1209,161 @@ tbody tr.sel{background:var(--row-sel);box-shadow:inset 3px 0 0 var(--blue)}
     </div>
   </section>
 
+
+  <!-- ================= CONTEÚDO INFORMATIVO (HTML) ================= -->
+  <noscript>
+    <div class="card info-card" style="margin-top:22px">
+      <h3>Resumo dos preços (sem JavaScript)</h3>
+      <p>Valores de referência em USD por 1 milhão de tokens · consulta de 28/10/2026.</p>
+      <table class="noscript-tbl">
+        <thead><tr><th>Provedor</th><th>Modelo</th><th>Input /1M</th><th>Output /1M</th><th>Total (1M+1M)</th></tr></thead>
+        <tbody>
+<tr><td>OpenAI</td><td>GPT-6 Astra</td><td>$10.00</td><td>$50.00</td><td>$60.00</td></tr>
+<tr><td>Anthropic</td><td>Claude Fable 5.1</td><td>$10.00</td><td>$50.00</td><td>$60.00</td></tr>
+<tr><td>DeepSeek</td><td>V4 Pro — Pico</td><td>$1.32</td><td>$3.96</td><td>$5.28</td></tr>
+<tr><td>DeepSeek</td><td>V4 Pro — Fora de Pico</td><td>$0.66</td><td>$1.98</td><td>$2.64</td></tr>
+<tr><td>Google</td><td>Gemini 4 Argon</td><td>$2.00</td><td>$10.00</td><td>$12.00</td></tr>
+<tr><td>OpenAI</td><td>GPT-6.1 Sol</td><td>$2.00</td><td>$10.00</td><td>$12.00</td></tr>
+<tr><td>Anthropic</td><td>Claude Sonnet 5.5</td><td>$2.00</td><td>$10.00</td><td>$12.00</td></tr>
+<tr><td>DeepSeek</td><td>V4.1 Flash — Pico</td><td>$0.30</td><td>$1.20</td><td>$1.50</td></tr>
+<tr><td>DeepSeek</td><td>V4.1 Flash — Fora de Pico</td><td>$0.15</td><td>$0.60</td><td>$0.75</td></tr>
+<tr><td>Anthropic</td><td>Claude Haiku 5.5</td><td>$0.10</td><td>$0.50</td><td>$0.60</td></tr>
+<tr><td>OpenAI</td><td>GPT-6 Luna</td><td>$0.10</td><td>$0.50</td><td>$0.60</td></tr>
+<tr><td>Google</td><td>Gemini 2.5 Flash-Lite</td><td>$0.10</td><td>$0.40</td><td>$0.50</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </noscript>
+
+  <section class="info-sec" id="guia" aria-labelledby="guia-titulo">
+    <h2 id="guia-titulo">Guia rápido: como ler e reduzir o custo de APIs de IA</h2>
+    <p class="lead">Tudo o que está no painel explicado em texto: o que é 1 milhão de tokens, como calcular o gasto mensal, o que são créditos pré-pagos e como os dados desta página são atualizados.</p>
+
+    <div class="info-grid">
+      <article class="card info-card">
+        <h3><span class="n">1</span> O que é 1 milhão de tokens?</h3>
+        <p>Um <b>token</b> é a menor unidade de texto que o modelo processa. Em média, 1 token equivale a cerca de 4 caracteres em inglês (em português, algo entre 3 e 4 caracteres).</p>
+        <ul>
+          <li><b>1M tokens</b> ≈ 750 mil palavras em inglês ou cerca de 3 mil páginas de texto.</li>
+          <li><b>Input</b> (prompt): tudo o que você envia — pergunta, documentos, histórico da conversa.</li>
+          <li><b>Output</b> (resposta): tudo o que o modelo gera de volta.</li>
+          <li>O <b>output custa de 3 a 5 vezes mais</b> que o input na maioria dos modelos da tabela.</li>
+        </ul>
+      </article>
+
+      <article class="card info-card">
+        <h3><span class="n">2</span> Como calcular o custo mensal</h3>
+        <p>Os preços do painel são em <b>USD por 1 milhão de tokens</b>. A conta é:</p>
+        <div class="formula">custo = (tokens_in ÷ 1.000.000 × preço_in)<br>+ (tokens_out ÷ 1.000.000 × preço_out)</div>
+        <p>Exemplo com <b>10M de input e 2M de output por mês</b>:</p>
+        <table class="ex-tbl">
+          <thead><tr><th>Modelo</th><th>Conta</th><th>Mês</th></tr></thead>
+          <tbody>
+            <tr><td>GPT-6 Astra</td><td>10×10 + 2×50</td><td>$200,00</td></tr>
+            <tr><td>V4.1 Flash (fora de pico)</td><td>10×0,15 + 2×0,60</td><td>$2,70</td></tr>
+            <tr><td>Economia</td><td>—</td><td class="ok">−98,7%</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:8px">A calculadora do painel refaz a conta ao vivo para qualquer volume e modelo; o comparador aplica Batch API, cache e horário de pico.</p>
+      </article>
+
+      <article class="card info-card">
+        <h3><span class="n">3</span> 5 alavancas para pagar menos</h3>
+        <ol>
+          <li><b>Escolha a categoria certa:</b> um modelo Ágil resolve a maioria das tarefas por uma fração do preço de um Elite.</li>
+          <li><b>Corte o output:</b> peça respostas curtas e limite o máximo de tokens — o output é a parte mais cara.</li>
+          <li><b>Cache de prompt (DeepSeek):</b> prefixos repetidos saem por $0,003/1M de input (~−99,8%).</li>
+          <li><b>Batch API:</b> −50% em OpenAI, Anthropic e Google para tarefas assíncronas (relatórios, sumarização, indexação).</li>
+          <li><b>Fora de pico (DeepSeek):</b> agende jobs para evitar 01h–04h e 06h–10h UTC e pague metade.</li>
+        </ol>
+      </article>
+
+      <article class="card info-card" id="dados-api">
+        <h3><span class="n">4</span> Dados atualizáveis por API</h3>
+        <p>Os modelos, preços, plataformas de crédito e chaves de API não estão presos ao HTML: esta página carrega tudo de <a href="dados.json" target="_blank" rel="noopener"><code>dados.json</code></a> a cada visita.</p>
+        <ul>
+          <li>Atualize <code>dados.json</code> no repositório (inclusive pela <b>API REST do GitHub</b>) e o site reflete na próxima abertura.</li>
+          <li>Aponte para qualquer outra API JSON com <code>?dados=https://…/dados.json</code> (ou <code>?api=…</code>).</li>
+          <li><b>⟳ Atualizar dados</b> relê a fonte sem recarregar a página; <code>?auto=60</code> atualiza a cada 60 segundos.</li>
+          <li>Sem rede, o painel usa a cópia embutida no HTML como reserva.</li>
+        </ul>
+        <p>Estrutura e exemplos de atualização: <a href="https://github.com/hodhreego/ai-api-cost-dashboard#como-atualizar-os-dados-via-api" target="_blank" rel="noopener">README do repositório ↗</a></p>
+      </article>
+    </div>
+
+    <div class="info-two">
+      <article class="card info-card" id="faq">
+        <h3>Perguntas frequentes</h3>
+        <div class="faq">
+          <details open>
+            <summary>Qual a diferença entre input e output?</summary>
+            <p>Input são os tokens enviados no prompt (pergunta, contexto, documentos). Output são os tokens gerados na resposta. Cada um tem preço próprio por 1M de tokens, e o output costuma custar de 3 a 5 vezes mais.</p>
+          </details>
+          <details>
+            <summary>Por que o output é mais caro que o input?</summary>
+            <p>O modelo gera a resposta token por token, de forma sequencial, enquanto o prompt é processado em paralelo. Esse custo de geração maior é repassado no preço do output.</p>
+          </details>
+          <details>
+            <summary>O que é Batch API?</summary>
+            <p>É o processamento em lote, assíncrono: você envia várias requisições e recebe em até 24 horas pagando 50% menos. Está disponível em OpenAI, Anthropic e Google, na tabela deste painel.</p>
+          </details>
+          <details>
+            <summary>O que é cache de prompt?</summary>
+            <p>Quando o mesmo prefixo é reenviado (system prompt longo, documentos, histórico), o provedor reaproveita o processamento. No DeepSeek V4 Pro, o input em cache sai por $0,003 por 1M tokens contra $1,32 do preço de pico — redução de 99,77%.</p>
+          </details>
+          <details>
+            <summary>O que são créditos pré-pagos?</summary>
+            <p>São plataformas que vendem saldo em USD ou pontos de computação (assinaturas) em vez de cobrar por token. A aba APIs por Créditos compara o que cada plano entrega de uso real por dólar pago.</p>
+          </details>
+          <details>
+            <summary>Os preços mostrados são oficiais?</summary>
+            <p>Não. São valores de referência ilustrativos para estudo, com base em 28/10/2026. Antes de decidir, confira a página oficial de preços do provedor — os links estão ao lado.</p>
+          </details>
+          <details>
+            <summary>Como atualizo os dados deste painel?</summary>
+            <p>Edite dados.json no repositório ou aponte a página para sua própria API JSON com ?dados=https://... A estrutura dos campos está documentada no README do repositório.</p>
+          </details>
+        </div>
+      </article>
+
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <article class="card info-card" id="glossario">
+          <h3>Glossário</h3>
+          <dl class="gloss">
+            <div><dt>Token</dt><dd>Unidade mínima de texto processada pelo modelo (~4 caracteres em inglês).</dd></div>
+            <div><dt>1M tokens</dt><dd>Um milhão de tokens — a base de preço usada em toda a tabela.</dd></div>
+            <div><dt>Input / prompt</dt><dd>Tokens enviados ao modelo: instruções, contexto, documentos.</dd></div>
+            <div><dt>Output / completion</dt><dd>Tokens gerados pelo modelo na resposta.</dd></div>
+            <div><dt>Janela de contexto</dt><dd>Quantidade máxima de tokens que o modelo consegue considerar de uma vez.</dd></div>
+            <div><dt>Cache de prompt</dt><dd>Reaproveitamento de prefixos repetidos, com input mais barato.</dd></div>
+            <div><dt>Batch API</dt><dd>Processamento assíncrono em lote, com desconto e entrega em até 24h.</dd></div>
+            <div><dt>Crédito pré-pago</dt><dd>Saldo em USD ou pontos comprados/assinados antes do uso.</dd></div>
+            <div><dt>BYOK</dt><dd>“Bring Your Own Key”: usar sua própria chave de API em uma plataforma intermediária.</dd></div>
+            <div><dt>Fora de pico</dt><dd>Janela de horário com preço reduzido (no DeepSeek, fora de 01h–04h e 06h–10h UTC).</dd></div>
+          </dl>
+        </article>
+        <article class="card info-card" id="fontes">
+          <h3>Fontes e metodologia</h3>
+          <p>Os 12 modelos de 4 provedores (OpenAI, Anthropic, DeepSeek e Google) estão agrupados em <b>Elite</b> (os mais caros), <b>Equilibrados</b> e <b>Ágeis</b> (os mais baratos). Preços em USD por 1M de tokens; referência de <span class="js-data-precos">28/10/2026</span>. A comparação de créditos cobre 8 plataformas, com valores consultados em <span class="js-data-creditos">28/10/2026</span>.</p>
+          <ul class="src-list">
+            <li><a href="https://openai.com/api/pricing/" target="_blank" rel="noopener">OpenAI<span>openai.com/api/pricing</span></a></li>
+            <li><a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener">Anthropic<span>anthropic.com/pricing</span></a></li>
+            <li><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek<span>api-docs.deepseek.com</span></a></li>
+            <li><a href="https://ai.google.dev/pricing" target="_blank" rel="noopener">Google Gemini<span>ai.google.dev/pricing</span></a></li>
+            <li><a href="https://openrouter.ai/pricing" target="_blank" rel="noopener">OpenRouter<span>openrouter.ai/pricing</span></a></li>
+            <li><a href="https://poe.com/subscribe" target="_blank" rel="noopener">Poe<span>poe.com/subscribe</span></a></li>
+            <li><a href="https://you.com/pricing" target="_blank" rel="noopener">You.com<span>you.com/pricing</span></a></li>
+            <li><a href="https://docs.perplexity.ai/docs/resources/faq" target="_blank" rel="noopener">Perplexity<span>docs.perplexity.ai</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= RODAPÉ ================= -->
   <section class="foot">
     <div>
-      <b>AI API Cost Dashboard</b> — tokens por <b>1 milhão</b> em USD e plataformas de <b>crédito pré-pago</b> (valores de referência consultados em 28/10/2026, sujeitos a alteração pelos provedores).
+      <b>AI API Cost Dashboard</b> — tokens por <b>1 milhão</b> em USD e plataformas de <b>crédito pré-pago</b> (valores de referência consultados em <span class="js-data-precos">28/10/2026</span>, sujeitos a alteração pelos provedores · dados em <a href="dados.json" target="_blank" rel="noopener">dados.json</a>, atualizável por API · atualizado em <span class="js-data-updated">24/12/2026</span> · <span id="foot-versao">v2026-12-24.1</span>).
     </div>
     <div class="fl">
       <span>Escala logarítmica por padrão</span><span>·</span>
@@ -1061,7 +1379,7 @@ tbody tr.sel{background:var(--row-sel);box-shadow:inset 3px 0 0 var(--blue)}
 /* ============================================================
    DADOS — MODELOS (US$ por 1M tokens)
    ============================================================ */
-const MODELS = [
+let MODELS = [
   { id:'gpt6-astra',      prov:'OpenAI',    name:'GPT-6 Astra',             cat:'elite',    in:10.00, out:50.00 },
   { id:'claude-fable',    prov:'Anthropic', name:'Claude Fable 5.1',         cat:'elite',    in:10.00, out:50.00 },
   { id:'ds-v4p-pico',     prov:'DeepSeek',  name:'V4 Pro — Pico',           cat:'elite',    in:1.32,  out:3.96,  pico:true, inOff:0.66, outOff:1.98 },
@@ -1079,7 +1397,7 @@ const MODELS = [
 /* ============================================================
    DADOS — PLATAFORMAS DE CRÉDITO (referência 28/10/2026)
    ============================================================ */
-const CREDIT_PLATFORMS = [
+let CREDIT_PLATFORMS = [
   {
     id:'poe', name:'Poe', initials:'PO', acc:'#a855f7', type:'Assinatura + pontos de computação', url:'https://poe.com/subscribe',
     metric:{ v:'0,99', l:'US$ de uso por US$ pago — pontos precificados a ~US$ 30/1M' },
@@ -1221,7 +1539,7 @@ const CREDIT_PLATFORMS = [
 /* ============================================================
    CENTRAL DE CHAVES — onde criar/copiar a chave de cada provedor
    ============================================================ */
-const API_HUBS = [
+let API_HUBS = [
   { id:'openai',     name:'OpenAI',              in:'OA', acc:'#10a37f', key:'https://platform.openai.com/api-keys',        site:'https://platform.openai.com',      base:'https://api.openai.com/v1',                                   env:'OPENAI_API_KEY',            tag:'OpenAI' },
   { id:'anthropic',  name:'Anthropic',           in:'AN', acc:'#d97757', key:'https://console.anthropic.com/settings/keys', site:'https://console.anthropic.com', base:'https://api.anthropic.com/v1',                                env:'ANTHROPIC_API_KEY',         tag:'Anthropic' },
   { id:'deepseek',   name:'DeepSeek',            in:'DS', acc:'#4d6bfe', key:'https://platform.deepseek.com/api_keys',      site:'https://platform.deepseek.com',base:'https://api.deepseek.com',                                    env:'DEEPSEEK_API_KEY',          tag:'DeepSeek' },
@@ -1239,7 +1557,7 @@ const API_HUBS = [
   { id:'cloudflare', name:'Cloudflare Workers AI',in:'CF',acc:'#f6821f', key:'https://dash.cloudflare.com/profile/api-tokens',site:'https://developers.cloudflare.com/workers-ai/',base:'https://api.cloudflare.com/client/v4/accounts/{id}/ai/run',env:'CLOUDFLARE_API_TOKEN',      tag:'Cloudflare' },
   { id:'github',     name:'GitHub Models',       in:'GH', acc:'#6e40c9', key:'https://github.com/settings/personal-access-tokens',site:'https://github.com/marketplace/models',base:'https://models.github.ai/inference',                 env:'GITHUB_TOKEN',              tag:'GitHub' }
 ];
-const HUB_BY_TAG = API_HUBS.reduce((m,h)=>{ m[h.tag] = h; return m; },{});
+let HUB_BY_TAG = API_HUBS.reduce((m,h)=>{ m[h.tag] = h; return m; },{});
 const HUB_BY_CREDIT = { poe:'poe', openrouter:'openrouter', perplexity:'perplexity', youcom:'youcom', xai:'xai', groq:'groq', cohere:'cohere', gemini:'google' };
 
 const CATS = {
@@ -1251,9 +1569,109 @@ const CATS = {
 };
 const CAT_TAG = { elite:'tag-elite', balanced:'tag-balanced', agile:'tag-agile' };
 const PROV_AV = { OpenAI:'av-oai', Anthropic:'av-ant', DeepSeek:'av-ds', Google:'av-goo' };
-const ELITE_REF = MODELS.find(m => m.id === 'gpt6-astra');
-const ELITE_TOTAL = ELITE_REF.in + ELITE_REF.out;
-const BATCH_PROVS = ['OpenAI','Anthropic','Google'];
+let ELITE_REF = MODELS.find(m => m.id === 'gpt6-astra') || MODELS[0];
+let ELITE_TOTAL = ELITE_REF.in + ELITE_REF.out;
+let BATCH_PROVS = ['OpenAI','Anthropic','Google'];
+
+/* ============================================================
+   DADOS EXTERNOS / API  (dados.json ou ?dados=https://...)
+   ============================================================ */
+const DATA_META = { atualizado:'2026-12-24', precosReferencia:'2026-10-28', creditosReferencia:'2026-10-28',
+  eliteRef:'gpt6-astra', versao:'2026-12-24.1', origem:'dados embutidos no HTML' };
+let dataAutoTimer = null;
+
+function fmtDataBR(iso){
+  if(!iso) return '—';
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso));
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : String(iso);
+}
+function parametros(){ return new URLSearchParams(location.search); }
+function usaDadosExternos(){
+  const q = parametros();
+  return !!(q.get('dados') || q.get('api') || window.AI_COST_DATA_API);
+}
+function dataUrl(){
+  const q = parametros();
+  return q.get('dados') || q.get('api') || window.AI_COST_DATA_API || 'dados.json';
+}
+function numeroValido(v){ return typeof v === 'number' && isFinite(v) && v >= 0; }
+
+function aplicarDados(d){
+  if(!d || typeof d !== 'object') throw new Error('JSON inválido');
+  if(Array.isArray(d.modelos)){
+    const ok = d.modelos.filter(m => m && m.id && m.name && m.prov && numeroValido(m.in) && numeroValido(m.out));
+    if(!ok.length) throw new Error('lista "modelos" vazia ou inválida');
+    MODELS = ok;
+  }
+  if(Array.isArray(d.plataformas) && d.plataformas.length){
+    const ok = d.plataformas.filter(x => x && x.id && x.name && x.entry && numeroValido(x.entry.price) &&
+      numeroValido(x.entry.credit) && Array.isArray(x.plans) && Array.isArray(x.bullets));
+    if(ok.length) CREDIT_PLATFORMS = ok;
+  }
+  if(Array.isArray(d.chaves) && d.chaves.length){
+    const ok = d.chaves.filter(h => h && h.tag && h.name && h.key);
+    if(ok.length) API_HUBS = ok;
+  }
+  if(Array.isArray(d.batchProvedores) && d.batchProvedores.length) BATCH_PROVS = d.batchProvedores;
+  if(d.eliteRef) DATA_META.eliteRef = d.eliteRef;
+  HUB_BY_TAG = API_HUBS.reduce((m,h)=>{ m[h.tag] = h; return m; },{});
+  ELITE_REF = MODELS.find(m => m.id === DATA_META.eliteRef) || MODELS[0];
+  ELITE_TOTAL = ELITE_REF.in + ELITE_REF.out;
+  if(!MODELS.find(m => m.id === state.selected)) state.selected = ELITE_REF.id;
+  DATA_META.atualizado = d.atualizado || DATA_META.atualizado;
+  DATA_META.precosReferencia = d.precosReferencia || DATA_META.precosReferencia;
+  DATA_META.creditosReferencia = d.creditosReferencia || DATA_META.creditosReferencia;
+  DATA_META.versao = d.versao || DATA_META.versao;
+}
+
+function statusDados(txt, classe){
+  const bar = $('#data-bar'), st = $('#data-status');
+  if(bar){ bar.classList.remove('ok','err'); if(classe) bar.classList.add(classe); }
+  if(st) st.textContent = txt;
+  const link = $('#data-source-link');
+  if(link){ link.href = dataUrl(); link.textContent = usaDadosExternos() ? 'fonte externa ↗' : 'dados.json ↗'; }
+  $$('.js-data-updated').forEach(el => el.textContent = fmtDataBR(DATA_META.atualizado));
+  $$('.js-data-precos').forEach(el => el.textContent = fmtDataBR(DATA_META.precosReferencia));
+  $$('.js-data-creditos').forEach(el => el.textContent = fmtDataBR(DATA_META.creditosReferencia));
+  const fv = $('#foot-versao'); if(fv) fv.textContent = 'v' + DATA_META.versao;
+}
+
+function redesenharPainel(){
+  if(window.__chart){ try{ window.__chart.destroy(); }catch(e){} window.__chart = null; chart = null; }
+  buildChart();
+  if(window.__creditsChart){ try{ window.__creditsChart.destroy(); }catch(e){} window.__creditsChart = null; creditsChart = null; buildCreditsChart(); }
+  renderHub();
+  renderAll();
+  if(state.tab === 'credits'){ if(!window.__creditsChart) buildCreditsChart(); renderCredits(); }
+  applyTheme();
+  statusDados(`Dados de ${fmtDataBR(DATA_META.atualizado)} · ${DATA_META.origem}`, 'ok');
+}
+
+async function carregarDados(manual){
+  const btn = $('#btn-atualizar');
+  const url = dataUrl();
+  if(btn && manual){ btn.disabled = true; btn.textContent = '⟳ Atualizando…'; }
+  statusDados('Verificando ' + url + '…');
+  try{
+    if(location.protocol === 'file:' && !/^https?:/i.test(url)) throw new Error('file');
+    const sep = url.includes('?') ? '&' : '?';
+    const r = await fetch(url + sep + 'v=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    aplicarDados(d);
+    DATA_META.origem = usaDadosExternos() ? 'API externa: ' + url : 'fonte: ' + url;
+    redesenharPainel();
+    const hora = new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+    statusDados(`Dados de ${fmtDataBR(DATA_META.atualizado)} · ${DATA_META.origem} · verificado às ${hora}`, 'ok');
+    return true;
+  }catch(err){
+    const motivo = (err && err.message === 'file') ? 'abra por http(s) para carregar dados.json' : 'usando a cópia embutida no HTML';
+    statusDados(`Sem leitura de ${url} — ${motivo} (dados de ${fmtDataBR(DATA_META.atualizado)})`, 'err');
+    return false;
+  }finally{
+    if(btn){ btn.disabled = false; btn.textContent = '⟳ Atualizar dados'; }
+  }
+}
 
 /* ============================================================
    ESTADO
@@ -1690,10 +2108,10 @@ function renderTable(){
     if(m.pico) extra = '<span class="mini-tag mt-pico">pico</span>';
     if(m.offpeak) extra = '<span class="mini-tag mt-off">fora de pico</span>';
     const catTag = m.cat === 'elite' ? 'mt-elite' : m.cat === 'balanced' ? 'mt-balanced' : 'mt-agile';
-    const hub = HUB_BY_TAG[m.prov];
+    const hub = HUB_BY_TAG[m.prov] || {};
     return `<tr data-id="${m.id}" class="${m.id===state.selected?'sel':''}">
       <td><div class="mdl">
-        <span class="av ${PROV_AV[m.prov]}">${m.prov.slice(0,2).toUpperCase()}</span>
+        <span class="av ${PROV_AV[m.prov] || 'av-oai'}">${m.prov.slice(0,2).toUpperCase()}</span>
         <div><b>${m.name}</b><span>${m.prov}</span></div>
       </div></td>
       <td><span class="mini-tag ${catTag}">${CATS[m.cat].tag}</span> ${extra}</td>
@@ -1704,7 +2122,7 @@ function renderTable(){
         <span class="track"><span class="fill" data-w="${Math.max(2,save)}"></span></span>
         <b>${save>0.5? pct(save) : '—'}</b>
       </div></td>
-      <td><a class="keylink" href="${hub.key}" target="_blank" rel="noopener" title="Criar e copiar a chave de API do ${m.prov}" data-stop="1">🔑</a></td>
+      <td><a class="keylink" href="${hub.key || '#'}" target="_blank" rel="noopener" title="Criar e copiar a chave de API do ${m.prov}" data-stop="1">🔑</a></td>
     </tr>`;
   }).join('');
 
@@ -1742,7 +2160,7 @@ function renderComparator(){
   const eff = effective(m);
   const base = total(m);
 
-  $('#cmp-badge').className = 'cmp-badge ' + PROV_AV[m.prov];
+  $('#cmp-badge').className = 'cmp-badge ' + (PROV_AV[m.prov] || 'av-oai');
   $('#cmp-badge').textContent = m.prov.slice(0,2).toUpperCase();
   $('#cmp-title').textContent = m.name;
   $('#cmp-prov').textContent = m.prov + ' · ' + (m.pico ? 'horário de pico' : m.offpeak ? 'fora de pico' : 'preço comercial');
@@ -1972,6 +2390,8 @@ function renderKpis(){
   $('#hero-in-spread').textContent = Math.round(iMax/iMin) + '×';
   $('#hero-out-spread').textContent = Math.round(oMax/oMin) + '×';
   $('#chart-sub').textContent = `${list.length} modelo(s) · entrada (input) e saída (output) em USD por 1M tokens`;
+  const pc = $('#pill-counts');
+  if(pc) pc.textContent = `${MODELS.length} modelos + ${CREDIT_PLATFORMS.length} plataformas`;
   $$('.tab').forEach(t => {
     const c = t.querySelector('.cnt'); if(!c) return;
     if(t.dataset.tab === 'credits'){ c.textContent = CREDIT_PLATFORMS.length; return; }
@@ -2008,6 +2428,16 @@ function renderAll(){
   renderHub();
   renderAll();
   applyTheme();
+
+  const btnAt = $('#btn-atualizar');
+  if(btnAt) btnAt.addEventListener('click', () => carregarDados(true));
+  statusDados(`Dados de ${fmtDataBR(DATA_META.atualizado)} · ${DATA_META.origem}`, 'ok');
+  carregarDados(false);
+
+  const auto = parseInt(parametros().get('auto') || '', 10);
+  if(isFinite(auto) && auto >= 15) dataAutoTimer = setInterval(() => carregarDados(false), auto * 1000);
+
+  window.AI_COST = { aplicarDados, carregarDados, dataUrl, MODELS, get dados(){ return DATA_META; } };
 
   requestAnimationFrame(()=>{
     $$('.cbar .fill').forEach(f => f.style.width = f.dataset.w + '%');

@@ -1,0 +1,685 @@
+{
+  "versao": "2026-12-24.1",
+  "atualizado": "2026-12-24",
+  "precosReferencia": "2026-10-28",
+  "creditosReferencia": "2026-10-28",
+  "moeda": "USD",
+  "unidade": "1M tokens",
+  "eliteRef": "gpt6-astra",
+  "batchProvedores": [
+    "OpenAI",
+    "Anthropic",
+    "Google"
+  ],
+  "nota": "Preços de referência ilustrativos em USD por 1 milhão de tokens; os valores de crédito foram levantados em 28/10/2026. Confira sempre a página oficial de cada provedor antes de decidir.",
+  "modelos": [
+    {
+      "id": "gpt6-astra",
+      "prov": "OpenAI",
+      "name": "GPT-6 Astra",
+      "cat": "elite",
+      "in": 10,
+      "out": 50
+    },
+    {
+      "id": "claude-fable",
+      "prov": "Anthropic",
+      "name": "Claude Fable 5.1",
+      "cat": "elite",
+      "in": 10,
+      "out": 50
+    },
+    {
+      "id": "ds-v4p-pico",
+      "prov": "DeepSeek",
+      "name": "V4 Pro — Pico",
+      "cat": "elite",
+      "in": 1.32,
+      "out": 3.96,
+      "pico": true,
+      "inOff": 0.66,
+      "outOff": 1.98
+    },
+    {
+      "id": "ds-v4p-off",
+      "prov": "DeepSeek",
+      "name": "V4 Pro — Fora de Pico",
+      "cat": "elite",
+      "in": 0.66,
+      "out": 1.98,
+      "offpeak": true
+    },
+    {
+      "id": "gemini-argon",
+      "prov": "Google",
+      "name": "Gemini 4 Argon",
+      "cat": "balanced",
+      "in": 2,
+      "out": 10
+    },
+    {
+      "id": "gpt61-sol",
+      "prov": "OpenAI",
+      "name": "GPT-6.1 Sol",
+      "cat": "balanced",
+      "in": 2,
+      "out": 10
+    },
+    {
+      "id": "claude-sonnet",
+      "prov": "Anthropic",
+      "name": "Claude Sonnet 5.5",
+      "cat": "balanced",
+      "in": 2,
+      "out": 10
+    },
+    {
+      "id": "ds-flash-pico",
+      "prov": "DeepSeek",
+      "name": "V4.1 Flash — Pico",
+      "cat": "agile",
+      "in": 0.3,
+      "out": 1.2,
+      "pico": true,
+      "inOff": 0.15,
+      "outOff": 0.6
+    },
+    {
+      "id": "ds-flash-off",
+      "prov": "DeepSeek",
+      "name": "V4.1 Flash — Fora de Pico",
+      "cat": "agile",
+      "in": 0.15,
+      "out": 0.6,
+      "offpeak": true
+    },
+    {
+      "id": "claude-haiku",
+      "prov": "Anthropic",
+      "name": "Claude Haiku 5.5",
+      "cat": "agile",
+      "in": 0.1,
+      "out": 0.5
+    },
+    {
+      "id": "gpt6-luna",
+      "prov": "OpenAI",
+      "name": "GPT-6 Luna",
+      "cat": "agile",
+      "in": 0.1,
+      "out": 0.5
+    },
+    {
+      "id": "gemini-flashlite",
+      "prov": "Google",
+      "name": "Gemini 2.5 Flash-Lite",
+      "cat": "agile",
+      "in": 0.1,
+      "out": 0.4
+    }
+  ],
+  "plataformas": [
+    {
+      "id": "poe",
+      "name": "Poe",
+      "initials": "PO",
+      "acc": "#a855f7",
+      "type": "Assinatura + pontos de computação",
+      "url": "https://poe.com/subscribe",
+      "metric": {
+        "v": "0,99",
+        "l": "US$ de uso por US$ pago — pontos precificados a ~US$ 30/1M"
+      },
+      "bullets": [
+        "Um único saldo de <b>pontos de computação</b> compartilhado por todos os bots (texto, imagem, vídeo)",
+        "Os pontos <b>não acumulam</b>: o saldo mensal é zerado na renovação",
+        "Add-on avulso a partir de <b>US$ 30 por 1M pontos</b>, com validade de 1 ano",
+        "Custo por mensagem varia com o histórico do chat — quanto maior o contexto, mais pontos"
+      ],
+      "plans": [
+        {
+          "n": "Básico",
+          "p": "$4,99",
+          "c": "10.000 pontos por dia",
+          "d": "Renova a cada 24h · sem rollover"
+        },
+        {
+          "n": "Standard",
+          "p": "$19,99",
+          "c": "660.000 pontos/mês",
+          "d": "US$ ~19,80 de uso incluso"
+        },
+        {
+          "n": "Pro",
+          "p": "$49,99",
+          "c": "1,65M pontos/mês",
+          "d": "US$ ~49,50 de uso incluso"
+        },
+        {
+          "n": "Advanced",
+          "p": "$99,99",
+          "c": "3,3M pontos/mês",
+          "d": "US$ ~99 de uso incluso"
+        },
+        {
+          "n": "Max",
+          "p": "$249,99",
+          "c": "8,25M pontos/mês",
+          "d": "US$ ~247,50 de uso incluso"
+        }
+      ],
+      "entry": {
+        "price": 19.99,
+        "credit": 19.8
+      }
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "initials": "OR",
+      "acc": "#38bdf8",
+      "type": "Crédito em USD pré-pago",
+      "url": "https://openrouter.ai/pricing",
+      "metric": {
+        "v": "0,95",
+        "l": "US$ de inferência por US$ de crédito (taxa de 5,5% na compra)"
+      },
+      "bullets": [
+        "Saldo em <b>USD</b>: você recarrega e o consumo é debitado request a request",
+        "<b>Sem markup</b> sobre o preço de tabela do provedor — a taxa de 5,5% incide só na compra do crédito",
+        "Free tier: 25+ modelos <code>:free</code> com 50 req/dia; sobe para <b>1.000 req/dia</b> ao comprar ≥ US$ 10",
+        "Créditos não utilizados <b>expiram em 1 ano</b>; auto top-up disponível"
+      ],
+      "plans": [
+        {
+          "n": "Free",
+          "p": "US$ 0",
+          "c": "50 req/dia em modelos :free",
+          "d": "20 req/min · sobe para 1.000/dia com ≥ US$ 10 comprados"
+        },
+        {
+          "n": "Standard",
+          "p": "5,5%",
+          "c": "Taxa sobre a compra de crédito",
+          "d": "Mínimo US$ 0,80 por recarga"
+        },
+        {
+          "n": "Business",
+          "p": "8%",
+          "c": "Taxa sobre a compra de crédito",
+          "d": "1.000 workspaces · BYOK liberado"
+        },
+        {
+          "n": "BYOK",
+          "p": "5%",
+          "c": "Taxa sobre o uso com sua própria chave",
+          "d": "Gratuito até US$ 25.000/mês em preço de lista"
+        }
+      ],
+      "entry": {
+        "price": 100,
+        "credit": 94.5
+      }
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "initials": "PX",
+      "acc": "#20808d",
+      "type": "Crédito de API + assinatura",
+      "url": "https://docs.perplexity.ai/docs/resources/faq",
+      "metric": {
+        "v": "0,25",
+        "l": "Crédito de API por dólar de assinatura (Pro: US$ 20 → US$ 5)"
+      },
+      "bullets": [
+        "Crédito de API só vem <b>via assinatura</b>: Pro devolve <b>US$ 5/mês</b>, Max devolve <b>US$ 50/mês</b>",
+        "Saldo reseta no dia 1º e <b>não é cumulativo</b> entre meses",
+        "API avulsa (sem assinatura) cobra por token, com <b>taxa por requisição</b> conforme o tamanho da busca",
+        "Tiers por compra acumulada de crédito: US$ 50 → 250 → 500 → 1.000 → 5.000"
+      ],
+      "plans": [
+        {
+          "n": "Assinatura Pro",
+          "p": "$20/mês",
+          "c": "US$ 5 de crédito de API",
+          "d": "Reseta no dia 1º · sem rollover"
+        },
+        {
+          "n": "Assinatura Max",
+          "p": "$200/mês",
+          "c": "US$ 50 de crédito de API",
+          "d": "Reseta no dia 1º · sem rollover"
+        },
+        {
+          "n": "Tier 1",
+          "p": "US$ 50",
+          "c": "Crédito acumulado",
+          "d": "Libera o próximo nível de limites"
+        },
+        {
+          "n": "Tier 2",
+          "p": "US$ 250",
+          "c": "Crédito acumulado",
+          "d": "Aumenta limites e uso"
+        },
+        {
+          "n": "Tier 5",
+          "p": "US$ 5.000",
+          "c": "Crédito acumulado",
+          "d": "Limites máximos · auto top-up"
+        }
+      ],
+      "entry": {
+        "price": 20,
+        "credit": 5
+      }
+    },
+    {
+      "id": "youcom",
+      "name": "You.com",
+      "initials": "YC",
+      "acc": "#10a37f",
+      "type": "Crédito de boas-vindas + pay-as-you-go",
+      "url": "https://you.com/pricing",
+      "metric": {
+        "v": "$100",
+        "l": "Crédito de boas-vindas, sem cartão de crédito (válido 60 dias)"
+      },
+      "bullets": [
+        "<b>US$ 100 de crédito grátis</b> na criação da conta, válido por 60 dias",
+        "Sem valor mínimo: você paga só pelo que chama (<b>Web Search US$ 5/1k</b>, <b>Contents US$ 1/1k</b>)",
+        "Research API escala por profundidade: Lite US$ 12/1k → Exhaustive US$ 450/1k",
+        "Camada gratuita via MCP: <b>100 consultas/dia</b> sem chave de API"
+      ],
+      "plans": [
+        {
+          "n": "Boas-vindas",
+          "p": "US$ 0",
+          "c": "US$ 100 de crédito",
+          "d": "Válido por 60 dias · sem cartão"
+        },
+        {
+          "n": "Web Search",
+          "p": "US$ 5/1k",
+          "c": "1.000 chamadas",
+          "d": "Até 100 resultados por chamada"
+        },
+        {
+          "n": "Contents",
+          "p": "US$ 1/1k",
+          "c": "1.000 páginas",
+          "d": "Extração de URL para Markdown/HTML"
+        },
+        {
+          "n": "Research",
+          "p": "US$ 12/1k",
+          "c": "Lite · Standard · Deep",
+          "d": "Frontier cotado acima de US$ 2.000/1k"
+        }
+      ],
+      "entry": {
+        "price": 0,
+        "credit": 100
+      }
+    },
+    {
+      "id": "xai",
+      "name": "xAI (Grok)",
+      "initials": "XA",
+      "acc": "#111111",
+      "type": "Crédito pré-pago no console",
+      "url": "https://docs.x.ai/console/billing",
+      "metric": {
+        "v": "1,00",
+        "l": "US$ de uso por US$ de crédito — sem taxa embutida"
+      },
+      "bullets": [
+        "O console da xAI roda <b>somente com crédito pré-pago</b>; com saldo zero a API rejeita a request",
+        "Top-up manual ou automático (mínimo US$ 5), com <b>teto mensal de gasto</b> configurável",
+        "Créditos de top-up <b>expiram em 1 ano</b> e não são reembolsáveis",
+        "Planos Grok dão uma <b>franquia semanal</b> incluída; o excedente vem do crédito pré-pago"
+      ],
+      "plans": [
+        {
+          "n": "Crédito pré-pago",
+          "p": "US$ 5+",
+          "c": "Saldo pré-pago",
+          "d": "Auto top-up a partir de US$ 5"
+        },
+        {
+          "n": "Faturamento mensal",
+          "p": "US$ 0",
+          "c": "Limite de faturamento",
+          "d": "Padrão US$ 0 → requests rejeitadas sem saldo"
+        },
+        {
+          "n": "Franquia do plano",
+          "p": "—",
+          "c": "Pool semanal por assento",
+          "d": "Uso extra debitado do crédito"
+        }
+      ],
+      "entry": {
+        "price": 50,
+        "credit": 50
+      }
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "initials": "GQ",
+      "acc": "#f55036",
+      "type": "Free tier por limite + pay-as-you-go",
+      "url": "https://console.groq.com/docs/models",
+      "metric": {
+        "v": "1,00",
+        "l": "US$ de uso por US$ pago — sem taxa embutida"
+      },
+      "bullets": [
+        "Plano <b>Free</b> não é crédito: é limite de uso (ex.: 30 req/min, 1.000 req/dia em GPT-OSS 120B)",
+        "Plano <b>Developer</b> é pay-as-you-go com limites 10× maiores, Batch e Flex",
+        "<b>Batch com −50%</b> e cache de input com −50% (os descontos não se acumulam)",
+        "Créditos promocionais aparecem de vez em quando — sem crédito em dólar declarado no plano gratuito"
+      ],
+      "plans": [
+        {
+          "n": "Free",
+          "p": "US$ 0",
+          "c": "30 req/min · 1.000 req/dia",
+          "d": "8K tokens/min · 200K tokens/dia"
+        },
+        {
+          "n": "Developer",
+          "p": "US$ 1+",
+          "c": "Pay per token",
+          "d": "1.000 req/min · 500K req/dia"
+        },
+        {
+          "n": "Batch",
+          "p": "−50%",
+          "c": "Desconto em lote",
+          "d": "Janela de processamento de 24h a 7 dias"
+        },
+        {
+          "n": "Flex",
+          "p": "Mesmo preço",
+          "c": "Tier de flexibilidade",
+          "d": "Limites 10× maiores, sem garantia de capacidade"
+        }
+      ],
+      "entry": {
+        "price": 50,
+        "credit": 50
+      }
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "initials": "CO",
+      "acc": "#39594d",
+      "type": "Trial key grátis + produção pay-as-you-go",
+      "url": "https://cohere.com/pricing",
+      "metric": {
+        "v": "1,00",
+        "l": "US$ de uso por US$ pago — trial key é gratuito e limitado"
+      },
+      "bullets": [
+        "A <b>Trial API key</b> é criada sozinha no cadastro: chamadas são <b>grátis</b>, mas limitadas",
+        "Trial: <b>1.000 chamadas/mês</b> nos demais endpoints e 20 req/min no Chat",
+        "A Production key exige aprovação e passa a ser cobrada por token, com fatura mensal ou a cada US$ 250",
+        "Command US$ 1,00/2,00 · Command-light US$ 0,30/0,60 por 1M tokens"
+      ],
+      "plans": [
+        {
+          "n": "Trial key",
+          "p": "US$ 0",
+          "c": "1.000 chamadas/mês",
+          "d": "Grátis · sem uso comercial"
+        },
+        {
+          "n": "Production key",
+          "p": "Pay-as-you-go",
+          "c": "Cobrança por token",
+          "d": "1.000 req/min · uso mensal ilimitado"
+        },
+        {
+          "n": "Faturamento",
+          "p": "—",
+          "c": "Mensal ou a cada US$ 250",
+          "d": "Saldo em aberto"
+        }
+      ],
+      "entry": {
+        "price": 50,
+        "credit": 50
+      }
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini API",
+      "initials": "GE",
+      "acc": "#4285f4",
+      "type": "Free tier + crédito pré-pago",
+      "url": "https://ai.google.dev/gemini-api/docs/billing",
+      "metric": {
+        "v": "1,00",
+        "l": "US$ de uso por US$ de crédito — sem taxa embutida"
+      },
+      "bullets": [
+        "Free tier: tokens de entrada e saída <b>grátis</b>, com limite de requisições por modelo",
+        "Pré-pago a partir de <b>US$ 5</b> (máx. US$ 5.000 por recarga) ou faturamento pós-pago",
+        "Créditos comprados <b>expiram em 12 meses</b>; com saldo zerado, <b>todas as chaves param</b>",
+        "Tiers por gasto acumulado: Tier 1 US$ 250/mês · Tier 2 US$ 2.000 · Tier 3 US$ 20.000+"
+      ],
+      "plans": [
+        {
+          "n": "Free",
+          "p": "US$ 0",
+          "c": "Limite gratuito por modelo",
+          "d": "Tokens in/out grátis"
+        },
+        {
+          "n": "Pré-pago",
+          "p": "US$ 5+",
+          "c": "Saldo pré-pago",
+          "d": "Máx. US$ 5.000 · expira em 12 meses"
+        },
+        {
+          "n": "Pós-pago",
+          "p": "—",
+          "c": "Faturamento por uso",
+          "d": "Necessário após ligar a conta de billing"
+        },
+        {
+          "n": "Tier 1",
+          "p": "US$ 250",
+          "c": "Teto mensal de gasto",
+          "d": "Tier 2 US$ 2.000 · Tier 3 US$ 20.000+"
+        }
+      ],
+      "entry": {
+        "price": 50,
+        "credit": 50
+      }
+    }
+  ],
+  "chaves": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "in": "OA",
+      "acc": "#10a37f",
+      "key": "https://platform.openai.com/api-keys",
+      "site": "https://platform.openai.com",
+      "base": "https://api.openai.com/v1",
+      "env": "OPENAI_API_KEY",
+      "tag": "OpenAI"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "in": "AN",
+      "acc": "#d97757",
+      "key": "https://console.anthropic.com/settings/keys",
+      "site": "https://console.anthropic.com",
+      "base": "https://api.anthropic.com/v1",
+      "env": "ANTHROPIC_API_KEY",
+      "tag": "Anthropic"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "in": "DS",
+      "acc": "#4d6bfe",
+      "key": "https://platform.deepseek.com/api_keys",
+      "site": "https://platform.deepseek.com",
+      "base": "https://api.deepseek.com",
+      "env": "DEEPSEEK_API_KEY",
+      "tag": "DeepSeek"
+    },
+    {
+      "id": "google",
+      "name": "Google AI Studio",
+      "in": "GO",
+      "acc": "#4285f4",
+      "key": "https://aistudio.google.com/apikey",
+      "site": "https://aistudio.google.com",
+      "base": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "env": "GEMINI_API_KEY",
+      "tag": "Google"
+    },
+    {
+      "id": "xai",
+      "name": "xAI (Grok)",
+      "in": "XA",
+      "acc": "#8b8b8b",
+      "key": "https://console.x.ai/",
+      "site": "https://console.x.ai",
+      "base": "https://api.x.ai/v1",
+      "env": "XAI_API_KEY",
+      "tag": "xAI"
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "in": "GQ",
+      "acc": "#f55036",
+      "key": "https://console.groq.com/keys",
+      "site": "https://console.groq.com",
+      "base": "https://api.groq.com/openai/v1",
+      "env": "GROQ_API_KEY",
+      "tag": "Groq"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "in": "CO",
+      "acc": "#39594d",
+      "key": "https://dashboard.cohere.com/api-keys",
+      "site": "https://dashboard.cohere.com",
+      "base": "https://api.cohere.com/v2",
+      "env": "COHERE_API_KEY",
+      "tag": "Cohere"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "in": "OR",
+      "acc": "#38bdf8",
+      "key": "https://openrouter.ai/settings/keys",
+      "site": "https://openrouter.ai",
+      "base": "https://openrouter.ai/api/v1",
+      "env": "OPENROUTER_API_KEY",
+      "tag": "OpenRouter"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "in": "PX",
+      "acc": "#20808d",
+      "key": "https://console.perplexity.ai/",
+      "site": "https://console.perplexity.ai",
+      "base": "https://api.perplexity.ai",
+      "env": "PERPLEXITY_API_KEY",
+      "tag": "Perplexity"
+    },
+    {
+      "id": "youcom",
+      "name": "You.com",
+      "in": "YC",
+      "acc": "#10a37f",
+      "key": "https://you.com/api",
+      "site": "https://you.com/api",
+      "base": "https://api.you.com",
+      "env": "YOUCOM_API_KEY",
+      "tag": "You.com"
+    },
+    {
+      "id": "poe",
+      "name": "Poe",
+      "in": "PO",
+      "acc": "#a855f7",
+      "key": "https://poe.com/api_key",
+      "site": "https://creator.poe.com/docs/api",
+      "base": "https://api.poe.com/v1",
+      "env": "POE_API_KEY",
+      "tag": "Poe"
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral",
+      "in": "MI",
+      "acc": "#fa520f",
+      "key": "https://console.mistral.ai/api-keys",
+      "site": "https://console.mistral.ai",
+      "base": "https://api.mistral.ai/v1",
+      "env": "MISTRAL_API_KEY",
+      "tag": "Mistral"
+    },
+    {
+      "id": "together",
+      "name": "Together AI",
+      "in": "TA",
+      "acc": "#0f6fff",
+      "key": "https://api.together.ai/settings/api-keys",
+      "site": "https://www.together.ai",
+      "base": "https://api.together.xyz/v1",
+      "env": "TOGETHER_API_KEY",
+      "tag": "Together"
+    },
+    {
+      "id": "fireworks",
+      "name": "Fireworks AI",
+      "in": "FW",
+      "acc": "#5019c5",
+      "key": "https://fireworks.ai/account/api-keys",
+      "site": "https://fireworks.ai",
+      "base": "https://api.fireworks.ai/inference/v1",
+      "env": "FIREWORKS_API_KEY",
+      "tag": "Fireworks"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Workers AI",
+      "in": "CF",
+      "acc": "#f6821f",
+      "key": "https://dash.cloudflare.com/profile/api-tokens",
+      "site": "https://developers.cloudflare.com/workers-ai/",
+      "base": "https://api.cloudflare.com/client/v4/accounts/{id}/ai/run",
+      "env": "CLOUDFLARE_API_TOKEN",
+      "tag": "Cloudflare"
+    },
+    {
+      "id": "github",
+      "name": "GitHub Models",
+      "in": "GH",
+      "acc": "#6e40c9",
+      "key": "https://github.com/settings/personal-access-tokens",
+      "site": "https://github.com/marketplace/models",
+      "base": "https://models.github.ai/inference",
+      "env": "GITHUB_TOKEN",
+      "tag": "GitHub"
+    }
+  ]
+}
