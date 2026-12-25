@@ -753,6 +753,30 @@ tbody tr.sel{background:var(--row-sel);box-shadow:inset 3px 0 0 var(--blue)}
 .noscript-tbl{width:100%;min-width:0;border-collapse:collapse;margin-top:8px;font-size:12px}
 .noscript-tbl th,.noscript-tbl td{border:1px solid var(--stroke);padding:5px 8px;text-align:left;color:var(--muted)}
 
+/* ===== tutorial: demos visuais + vídeos ===== */
+.info-card details.tut{margin:8px 0 4px;border:1px solid var(--stroke);border-radius:10px;background:var(--inset);padding:0 12px}
+.info-card details.tut summary{cursor:pointer;padding:9px 0;font-weight:600;font-size:12.8px;color:var(--info);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.info-card details.tut summary::-webkit-details-marker{display:none}
+.info-card details.tut summary::after{content:"+";font-family:var(--mono);font-size:15px;line-height:1;flex:none}
+.info-card details.tut[open] summary::after{content:"–"}
+.tut-body{padding-bottom:10px}
+.demo-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.demo-steps span{padding:5px 10px;border-radius:999px;border:1px solid var(--stroke-2);background:var(--inset);font-size:11.5px;font-weight:600;color:var(--txt)}
+.demo-steps i{color:var(--dim);font-style:normal;font-weight:700}
+.code-wrap{position:relative;margin:8px 0}
+.code-demo{background:#0b1220;color:#d8e6ff;border:1px solid rgba(56,189,248,.28);border-radius:10px;padding:12px 12px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.8px;line-height:1.55;white-space:pre;max-width:100%}
+.code-demo .cm{color:#7dd3fc}
+.code-demo .st{color:#86efac}
+.copy-btn{position:absolute;top:8px;right:8px;font:inherit;font-size:11px;font-weight:600;color:#e0f2fe;background:rgba(56,189,248,.18);border:1px solid rgba(56,189,248,.45);border-radius:7px;padding:3px 9px;cursor:pointer}
+.copy-btn:hover{background:rgba(56,189,248,.32)}
+.videos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px}
+.video-card{border:1px solid var(--stroke);border-radius:12px;background:var(--inset);padding:10px;display:flex;flex-direction:column;gap:8px}
+.video-card .yt{position:relative;width:100%;padding-top:56.25%;border-radius:10px;overflow:hidden;border:1px solid var(--stroke);background:#000}
+.video-card .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-card b{font-size:12.8px;color:var(--txt);line-height:1.35}
+.video-card span{font-size:11.5px;color:var(--dim);line-height:1.4}
+.video-card a{font-size:11.5px;color:var(--info);text-decoration:underline;font-weight:600}
+
 /* ============================================================
    IMPRESSÃO
    ============================================================ */
@@ -1272,61 +1296,125 @@ tbody tr.sel{background:var(--row-sel);box-shadow:inset 3px 0 0 var(--blue)}
         <p class="lead" style="margin-bottom:10px">Cada alavanca abaixo explica o que é, como ativar na prática e quando usar.</p>
         <ol>
           <li><b>Escolha a categoria certa.</b> Um modelo Ágil resolve a maioria das tarefas por uma fração do preço de um Elite.
-            <details>
+            <details class="tut">
               <summary>Como fazer na prática</summary>
-              <ul>
-                <li><b>Classifique a tarefa:</b> use <b>Ágil</b> (Flash-Lite, Haiku, Luna) para resumos, extração de dados, classificação, tradução, respostas curtas e tarefas repetitivas.</li>
-                <li><b>Reserve o Elite</b> (GPT-6 Astra, Fable, V4 Pro) para raciocínio complexo, código difícil, planejamento e quando o erro custa caro.</li>
-                <li><b>Roteie por complexidade:</b> comece no modelo barato; só escale para o caro se a resposta falhar ou a tarefa exigir.</li>
-              </ul>
+              <div class="tut-body">
+                <div class="demo-steps"><span>Tarefa simples</span><i>→</i><span>Gemini 3.1 Flash-Lite / Haiku / Luna</span><i>ou</i><span>Tarefa difícil</span><i>→</i><span>GPT-6 Astra / Fable / V4 Pro</span></div>
+                <ul>
+                  <li><b>Classifique a tarefa:</b> use <b>Ágil</b> (Flash-Lite, Haiku, Luna) para resumos, extração de dados, classificação, tradução, respostas curtas e tarefas repetitivas.</li>
+                  <li><b>Reserve o Elite</b> (GPT-6 Astra, Fable, V4 Pro) para raciocínio complexo, código difícil, planejamento e quando o erro custa caro.</li>
+                  <li><b>Roteie por complexidade:</b> comece no modelo barato; só escale para o caro se a resposta falhar ou a tarefa exigir.</li>
+                </ul>
+                <div class="code-wrap"><button class="copy-btn" type="button">Copiar</button><pre class="code-demo"><code>// troque apenas o "model" conforme a complexidade da tarefa
+{
+  <span class="st">"model"</span>: <span class="st">"gemini-3.1-flash-lite"</span>,   <span class="cm">// tarefa simples (barato)</span>
+  <span class="st">"messages"</span>: [
+    { <span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"Resuma este texto em 2 linhas: ..."</span> }
+  ]
+}
+// tarefa difícil? use "model": "gpt-6-astra" (Elite)</code></pre></div>
+              </div>
             </details>
           </li>
           <li><b>Corte o output.</b> O output custa de 3 a 5 vezes mais que o input — é a parte mais cara da conta.
-            <details>
+            <details class="tut">
               <summary>Como fazer na prática</summary>
-              <ul>
-                <li><b>Limite o tamanho:</b> defina <code>max_tokens</code> (ou <code>max_output_tokens</code>) na chamada da API para o menor valor que ainda atende.</li>
-                <li><b>Instrua no prompt:</b> peça “responda em até X linhas”, “use tópicos”, “sem preâmbulos”, “apenas o resultado”.</li>
-                <li><b>Evite repetir o input na resposta:</b> peça só o que mudou ou o resultado final.</li>
-                <li><b>No painel:</b> a calculadora usa input e output separados — simule volumes diferentes para ver o peso do output.</li>
-              </ul>
+              <div class="tut-body">
+                <div class="demo-steps"><span>Prompt: "seja curto"</span><i>+</i><span>max_tokens: 150</span><i>=</i><span>conta menor</span></div>
+                <ul>
+                  <li><b>Limite o tamanho:</b> defina <code>max_tokens</code> (ou <code>max_output_tokens</code>) na chamada da API para o menor valor que ainda atende.</li>
+                  <li><b>Instrua no prompt:</b> peça “responda em até X linhas”, “use tópicos”, “sem preâmbulos”, “apenas o resultado”.</li>
+                  <li><b>Evite repetir o input na resposta:</b> peça só o que mudou ou o resultado final.</li>
+                  <li><b>No painel:</b> a calculadora usa input e output separados — simule volumes diferentes para ver o peso do output.</li>
+                </ul>
+                <div class="code-wrap"><button class="copy-btn" type="button">Copiar</button><pre class="code-demo"><code>{
+  <span class="st">"model"</span>: <span class="st">"gemini-3.1-flash-lite"</span>,
+  <span class="st">"max_tokens"</span>: 150,
+  <span class="st">"messages"</span>: [
+    { <span class="st">"role"</span>: <span class="st">"system"</span>, <span class="st">"content"</span>: <span class="st">"Responda em até 3 tópicos, sem introdução."</span> },
+    { <span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"Explique o que é Batch API."</span> }
+  ]
+}</code></pre></div>
+              </div>
             </details>
           </li>
           <li><b>Cache de prompt (DeepSeek).</b> Prefixos repetidos saem por $0,003/1M de input (~−99,8%).
-            <details>
+            <details class="tut">
               <summary>Como fazer na prática</summary>
-              <ul>
-                <li><b>O que é:</b> o provedor guarda o processamento de um prefixo idêntico (system prompt longo, documentos fixos, histórico) e cobra mais barato quando ele se repete.</li>
-                <li><b>Como ativar:</b> mantenha o <b>início do prompt sempre idêntico</b> (mesmas instruções, mesma ordem, mesmos documentos) e envie o conteúdo variável só no final. A API do DeepSeek aplica o cache automaticamente em prefixos repetidos.</li>
-                <li><b>Regra de ouro:</b> mudar qualquer caractere do prefixo invalida o cache. Não interpole data, nome ou contador no começo do prompt.</li>
-                <li><b>Quando usar:</b> atendimento com system prompt grande, análise de documentos fixos, agentes com histórico longo.</li>
-                <li><b>No painel:</b> ative a chave <b>Cache de prompt</b> no comparador para ver o custo com cache.</li>
-              </ul>
+              <div class="tut-body">
+                <div class="demo-steps"><span>1. System prompt fixo</span><i>→</i><span>2. Documento fixo</span><i>→</i><span>3. Pergunta nova no fim</span></div>
+                <ul>
+                  <li><b>O que é:</b> o provedor guarda o processamento de um prefixo idêntico (system prompt longo, documentos fixos, histórico) e cobra mais barato quando ele se repete.</li>
+                  <li><b>Como ativar:</b> mantenha o <b>início do prompt sempre idêntico</b> (mesmas instruções, mesma ordem, mesmos documentos) e envie o conteúdo variável só no final. A API do DeepSeek aplica o cache automaticamente em prefixos repetidos.</li>
+                  <li><b>Regra de ouro:</b> mudar qualquer caractere do prefixo invalida o cache. Não interpole data, nome ou contador no começo do prompt.</li>
+                  <li><b>Quando usar:</b> atendimento com system prompt grande, análise de documentos fixos, agentes com histórico longo.</li>
+                  <li><b>No painel:</b> ative a chave <b>Cache de prompt</b> no comparador para ver o custo com cache.</li>
+                </ul>
+                <div class="code-wrap"><button class="copy-btn" type="button">Copiar</button><pre class="code-demo"><code>// ORDEM CERTA: o que não muda vem primeiro
+{
+  <span class="st">"model"</span>: <span class="st">"deepseek-v4-pro"</span>,
+  <span class="st">"messages"</span>: [
+    { <span class="st">"role"</span>: <span class="st">"system"</span>, <span class="st">"content"</span>: <span class="st">"[REGRAS FIXAS - nunca mude]"</span> },
+    { <span class="st">"role"</span>: <span class="st">"user"</span>,   <span class="st">"content"</span>: <span class="st">"[MANUAL FIXO - sempre igual]"</span> },
+    { <span class="st">"role"</span>: <span class="st">"user"</span>,   <span class="st">"content"</span>: <span class="st">"Pergunta nova: qual o prazo? " + Date.now()</span> }
+  ]
+}
+// ❌ NÃO coloque data/hora/nome no início: quebra o cache</code></pre></div>
+              </div>
             </details>
           </li>
           <li><b>Batch API.</b> −50% em OpenAI, Anthropic e Google para tarefas assíncronas (relatórios, sumarização, indexação).
-            <details>
+            <details class="tut">
               <summary>Como fazer na prática</summary>
-              <ul>
-                <li><b>O que é:</b> processamento em lote assíncrono. Você envia várias requisições juntas e recebe em até <b>24 horas</b>, pagando <b>50% menos</b>.</li>
-                <li><b>Formato:</b> crie um arquivo <code>.jsonl</code> com uma requisição por linha (cada linha com <code>custom_id</code>, <code>method</code>, <code>url</code> e <code>body</code>).</li>
-                <li><b>Envio:</b> suba o arquivo e crie o lote no endpoint de batches do provedor (<code>/v1/batches</code> na OpenAI; Message Batches na Anthropic; Batch API no Google).</li>
-                <li><b>Acompanhamento:</b> a API devolve um <code>batch_id</code>; consulte o status até ficar <i>completed</i> e baixe o arquivo de resultados.</li>
-                <li><b>Quando usar:</b> relatórios, sumarização de muitos documentos, indexação, classificação em massa — tudo que <b>não precisa de resposta imediata</b>.</li>
-                <li><b>No painel:</b> ative a chave <b>Batch API</b> no comparador ou na calculadora para aplicar −50%.</li>
-              </ul>
+              <div class="tut-body">
+                <div class="demo-steps"><span>1. Monte o .jsonl</span><i>→</i><span>2. Envie o lote</span><i>→</i><span>3. Guarde o batch_id</span><i>→</i><span>4. Baixe o resultado</span></div>
+                <ul>
+                  <li><b>O que é:</b> processamento em lote assíncrono. Você envia várias requisições juntas e recebe em até <b>24 horas</b>, pagando <b>50% menos</b>.</li>
+                  <li><b>Formato:</b> crie um arquivo <code>.jsonl</code> com uma requisição por linha (cada linha com <code>custom_id</code>, <code>method</code>, <code>url</code> e <code>body</code>).</li>
+                  <li><b>Envio:</b> suba o arquivo e crie o lote no endpoint de batches do provedor (<code>/v1/batches</code> na OpenAI; Message Batches na Anthropic; Batch API no Google).</li>
+                  <li><b>Acompanhamento:</b> a API devolve um <code>batch_id</code>; consulte o status até ficar <i>completed</i> e baixe o arquivo de resultados.</li>
+                  <li><b>Quando usar:</b> relatórios, sumarização de muitos documentos, indexação, classificação em massa — tudo que <b>não precisa de resposta imediata</b>.</li>
+                  <li><b>No painel:</b> ative a chave <b>Batch API</b> no comparador ou na calculadora para aplicar −50%.</li>
+                </ul>
+                <div class="code-wrap"><button class="copy-btn" type="button">Copiar</button><pre class="code-demo"><code><span class="cm"># 1) arquivo lote.jsonl — uma linha por requisição</span>
+{<span class="st">"custom_id"</span>:<span class="st">"req-001"</span>,<span class="st">"method"</span>:<span class="st">"POST"</span>,<span class="st">"url"</span>:<span class="st">"/v1/chat/completions"</span>,<span class="st">"body"</span>:{<span class="st">"model"</span>:<span class="st">"gemini-3.1-flash-lite"</span>,<span class="st">"messages"</span>:[{<span class="st">"role"</span>:<span class="st">"user"</span>,<span class="st">"content"</span>:<span class="st">"Resuma o doc 1"</span>}]}}
+{<span class="st">"custom_id"</span>:<span class="st">"req-002"</span>,<span class="st">"method"</span>:<span class="st">"POST"</span>,<span class="st">"url"</span>:<span class="st">"/v1/chat/completions"</span>,<span class="st">"body"</span>:{<span class="st">"model"</span>:<span class="st">"gemini-3.1-flash-lite"</span>,<span class="st">"messages"</span>:[{<span class="st">"role"</span>:<span class="st">"user"</span>,<span class="st">"content"</span>:<span class="st">"Resuma o doc 2"</span>}]}}
+
+<span class="cm"># 2) criar o lote (exemplo de fluxo)</span>
+curl https://api.seuprovedor.com/v1/batches \
+  -H <span class="st">"Authorization: Bearer $API_KEY"</span> \
+  -F <span class="st">"file=@lote.jsonl"</span> -F <span class="st">"completion_window=24h"</span>
+<span class="cm"># resposta: {"id":"batch_abc123","status":"in_progress"}</span>
+
+<span class="cm"># 3) consultar até concluir (até 24h)</span>
+curl https://api.seuprovedor.com/v1/batches/batch_abc123 \
+  -H <span class="st">"Authorization: Bearer $API_KEY"</span></code></pre></div>
+              </div>
             </details>
           </li>
           <li><b>Fora de pico (DeepSeek).</b> Agende jobs para evitar 01h–04h e 06h–10h UTC e pague metade.
-            <details>
+            <details class="tut">
               <summary>Como fazer na prática</summary>
-              <ul>
-                <li><b>O que é:</b> o DeepSeek cobra preço cheio no horário comercial UTC (01h–04h e 06h–10h) e metade fora dele.</li>
-                <li><b>Como ativar:</b> agende execuções pesadas para fora dessas janelas. No Windows use o <b>Agendador de Tarefas</b>; no Linux, <code>cron</code>; ou agende no seu servidor/CI.</li>
-                <li><b>Exemplo:</b> <code>0 11 * * *</code> no cron roda às 11h UTC, já na janela de menor preço. Converta para o seu fuso (Brasília = UTC−3).</li>
-                <li><b>Quando usar:</b> qualquer job sem pressa: relatórios noturnos, limpeza de dados, geração de embeddings.</li>
-                <li><b>No painel:</b> os modelos “Fora de Pico” já aparecem com metade do preço; a chave <b>Fora de pico</b> no comparador aplica o desconto.</li>
-              </ul>
+              <div class="tut-body">
+                <div class="demo-steps"><span>01h–04h UTC = 2×</span><i>·</i><span>06h–10h UTC = 2×</span><i>·</i><span>resto = 1× (metade)</span></div>
+                <ul>
+                  <li><b>O que é:</b> o DeepSeek cobra preço cheio no horário comercial UTC (01h–04h e 06h–10h) e metade fora dele.</li>
+                  <li><b>Como ativar:</b> agende execuções pesadas para fora dessas janelas. No Windows use o <b>Agendador de Tarefas</b>; no Linux, <code>cron</code>; ou agende no seu servidor/CI.</li>
+                  <li><b>Exemplo:</b> <code>0 11 * * *</code> no cron roda às 11h UTC, já na janela de menor preço. Converta para o seu fuso (Brasília = UTC−3).</li>
+                  <li><b>Quando usar:</b> qualquer job sem pressa: relatórios noturnos, limpeza de dados, geração de embeddings.</li>
+                  <li><b>No painel:</b> os modelos “Fora de Pico” já aparecem com metade do preço; a chave <b>Fora de pico</b> no comparador aplica o desconto.</li>
+                </ul>
+                <div class="code-wrap"><button class="copy-btn" type="button">Copiar</button><pre class="code-demo"><code><span class="cm"># Linux/macOS: roda todo dia às 11h UTC (janela barata)</span>
+0 11 * * * /caminho/rodar_job.sh
+
+<span class="cm"># Windows (PowerShell) — agendar diariamente às 11h UTC:</span>
+schtasks /Create /TN <span class="st">"JobDeepSeek"</span> /SC DAILY /ST 08:00 /TR <span class="st">"powershell -File C:\jobs\rodar.ps1"</span>
+
+<span class="cm"># No script, use o modelo "fora de pico":</span>
+curl https://api.deepseek.com/v1/chat/completions \
+  -H <span class="st">"Authorization: Bearer $DEEPSEEK_API_KEY"</span> \
+  -d <span class="st">'{"model":"deepseek-v4-pro","messages":[{"role":"user","content":"..."}]}'</span></code></pre></div>
+              </div>
             </details>
           </li>
         </ol>
@@ -1344,6 +1432,31 @@ tbody tr.sel{background:var(--row-sel);box-shadow:inset 3px 0 0 var(--blue)}
         <p>Estrutura e exemplos de atualização: <a href="https://github.com/hodhreego/ai-api-cost-dashboard#como-atualizar-os-dados-via-api" target="_blank" rel="noopener">README do repositório ↗</a></p>
       </article>
     </div>
+
+    <article class="card info-card" id="videos" style="margin-top:16px">
+      <h3><span class="n">▶</span> Vídeos em 5 minutos: entender e aplicar</h3>
+      <p>Três vídeos curtos que resumem bem as técnicas acima. Assista antes de mexer no código.</p>
+      <div class="videos-grid">
+        <div class="video-card">
+          <div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/qcM3tdB6H0o" title="Gemini Batch API: como usar e economizar 50%" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <b>Batch API do Gemini em 4 minutos (oficial, inglês)</b>
+          <span>Mostra o passo a passo do lote: arquivo de entrada, criação do job, 50% de desconto e até 24h de prazo.</span>
+          <a href="https://www.youtube.com/watch?v=qcM3tdB6H0o" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+        </div>
+        <div class="video-card">
+          <div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/BwW8Z6KrPRE" title="Claude Message Batches API explicada" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <b>Claude Message Batches API explicada (inglês)</b>
+          <span>Explica em linguagem simples o que é o processamento em lote, quando compensa e como funciona o desconto de 50%.</span>
+          <a href="https://www.youtube.com/watch?v=BwW8Z6KrPRE" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+        </div>
+        <div class="video-card">
+          <div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/65oPW7pf0VE" title="Prompt caching: o que é e como usar corretamente" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <b>Cache de prompt: o que é e como usar (inglês)</b>
+          <span>Resume o que o cache guarda, por que o prefixo precisa ser idêntico e o que quebra o cache.</span>
+          <a href="https://www.youtube.com/watch?v=65oPW7pf0VE" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+        </div>
+      </div>
+    </article>
 
     <div class="info-two">
       <article class="card info-card" id="faq">
@@ -2511,6 +2624,17 @@ function renderAll(){
     rt = setTimeout(()=>{ if(typeof Chart === 'undefined') fallbackChart(); }, 200);
   });
 })();
+</script>
+<script>
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.copy-btn'); if(!btn) return;
+  var code = btn.parentElement.querySelector('.code-demo code');
+  if(!code) return;
+  var txt = code.innerText;
+  function ok(){ var t=btn.textContent; btn.textContent='Copiado!'; setTimeout(function(){btn.textContent=t;},1400); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok).catch(function(){fallback();}); } else { fallback(); }
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(_){} document.body.removeChild(ta); }
+});
 </script>
 </body>
 </html>
